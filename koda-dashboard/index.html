@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>디지털광고산업 현황판</title>
+<style>
+  :root {
+    --ground: #F5F6F4;
+    --card: #FFFFFF;
+    --fill: #EDF0EC;
+    --text: #141815;
+    --quiet: #566059;
+    --faint: #8D968F;
+    --key: #0E5643;
+    --on-key: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101412;
+      --card: #1A1F1B;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F3F5F3;
+      --quiet: #B4BEB8;
+      --faint: #7F8983;
+      --key: #5CD3A3;
+      --on-key: #0B1F18;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p { margin: 0; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  .glyph { display: inline-block; width: 20px; height: 20px; vertical-align: middle; flex: 0 0 auto; }
+  :focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 14px 16px calc(40px + env(safe-area-inset-bottom));
+    min-width: 0;
+  }
+
+  /* ── 상단 헤더 ─────────────────────────────────────── */
+  .hero { background: var(--card); border-radius: 20px; padding: 18px 18px 16px; }
+  .hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; text-wrap: balance; }
+  .lede { margin-top: 8px; font-size: 15.5px; line-height: 1.6; color: var(--quiet); }
+
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  .kpi { background: var(--fill); border-radius: 14px; padding: 13px 13px 12px; min-width: 0; }
+  .kpi-label { display: block; font-size: 14px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
+  .kpi-num { display: block; margin-top: 5px; font-size: 26px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; white-space: nowrap; }
+  .kpi-num small { font-size: 15px; font-weight: 700; letter-spacing: 0; margin-left: 1px; }
+  .kpi-src { display: block; margin-top: 5px; font-size: 13px; color: var(--quiet); line-height: 1.45; }
+
+  .all-cta {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 52px; margin-top: 14px; padding: 8px 18px;
+    border-radius: 14px; background: var(--key); color: var(--on-key);
+    font-size: 16.5px; font-weight: 800; text-decoration: none;
+    transition: transform .12s ease-out;
+  }
+  .all-cta .glyph { width: 20px; height: 20px; }
+  .all-cta:active { transform: scale(.98); }
+
+  /* ── 필터 + 검색 (스크롤 시 상단 고정) ─────────────────── */
+  .controls {
+    position: sticky; top: 0; z-index: 10;
+    margin: 12px -16px 0; padding: 8px 16px 10px;
+    background: var(--ground);
+  }
+  .tabs {
+    display: flex; gap: 8px; min-width: 0;
+    overflow-x: auto; overflow-y: hidden;
+    margin: 0 -16px; padding: 2px 16px 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; min-height: 44px; padding: 0 16px;
+    border: 0; border-radius: 999px;
+    background: var(--card); color: var(--text);
+    font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    transition: transform .12s ease-out, background-color .12s ease-out, color .12s ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+  .searchrow { display: flex; align-items: center; gap: 10px; margin-top: 6px; min-width: 0; }
+  .search {
+    position: relative; flex: 1 1 auto; min-width: 0;
+    display: flex; align-items: center; gap: 4px;
+    min-height: 48px; padding: 0 2px 0 12px;
+    background: var(--card); border-radius: 14px;
+  }
+  .search:focus-within { box-shadow: 0 0 0 2px var(--key); }
+  .search > .glyph { color: var(--quiet); }
+  .search input {
+    flex: 1 1 auto; min-width: 0; height: 46px; padding: 0 4px;
+    border: 0; outline: none; background: transparent; color: var(--text);
+    font: inherit; font-size: 16px; appearance: none; -webkit-appearance: none;
+  }
+  .search input::placeholder { color: var(--quiet); opacity: 1; }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .clear {
+    flex: 0 0 auto; width: 44px; height: 44px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 12px; background: transparent; color: var(--quiet); cursor: pointer;
+  }
+  .clear:active { transform: scale(.97); }
+  .count { flex: 0 0 auto; font-size: 14px; color: var(--quiet); white-space: nowrap; }
+
+  /* ── 서비스 카드 ─────────────────────────────────────── */
+  .empty { margin: 22px 4px; font-size: 15.5px; color: var(--quiet); line-height: 1.55; }
+  .list {
+    display: grid; gap: 12px; margin-top: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  }
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--card); border-radius: 20px; padding: 14px 16px 16px; min-width: 0;
+  }
+  .card-head { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; min-height: 44px; }
+  .badge {
+    display: inline-block; padding: 5px 11px; border-radius: 999px;
+    background: var(--fill); color: var(--text);
+    font-size: 14px; font-weight: 700; line-height: 1.25;
+  }
+  .star {
+    margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 44px; min-width: 44px; padding: 0 13px;
+    border: 0; border-radius: 999px; background: var(--fill); color: var(--quiet);
+    font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: transform .12s ease-out, background-color .12s ease-out, color .12s ease-out;
+  }
+  .star .glyph { width: 18px; height: 18px; }
+  .star:active { transform: scale(.97); }
+  .star[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .name {
+    display: flex; align-items: center; gap: 7px;
+    margin-top: 4px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; text-wrap: balance;
+  }
+  .name .glyph { width: 22px; height: 22px; color: var(--key); }
+  .desc { margin-top: 6px; font-size: 15.5px; line-height: 1.6; color: var(--quiet); margin-bottom: 14px; }
+  .open {
+    align-self: flex-start; margin-top: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 46px; padding: 0 18px;
+    border-radius: 999px; background: var(--key); color: var(--on-key);
+    font-size: 15.5px; font-weight: 800; text-decoration: none;
+    transition: transform .12s ease-out;
+  }
+  .open .glyph { width: 18px; height: 18px; }
+  .open:active { transform: scale(.97); }
+
+  /* ── 하단 출처 ───────────────────────────────────────── */
+  .foot { margin-top: 22px; padding: 0 4px; }
+  .foot-src { font-size: 14px; color: var(--quiet); line-height: 1.65; }
+  .foot-note { margin-top: 6px; font-size: 13.5px; color: var(--quiet); line-height: 1.6; }
+
+  @media (min-width: 760px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .hero { padding: 22px 22px 20px; }
+    .hero h1 { font-size: 30px; }
+    .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .kpi { padding: 14px; }
+    .kpi-num { font-size: 28px; }
+    .all-cta { width: auto; align-self: flex-start; display: inline-flex; padding: 0 22px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <h1>디지털광고산업 현황판</h1>
+    <p class="lede">뉴스룸부터 시장 전망과 정책, 일정, 채용과 용어, 공공자료·광고자료와 회원사 지도까지 — 디지털광고산업의 지금을 한곳에서 확인합니다.</p>
+
+    <div class="kpis" aria-label="핵심 지표">
+      <div class="kpi">
+        <span class="kpi-label">2027년 온라인 광고비 전망</span>
+        <span class="kpi-num">12.28<small>조 원</small></span>
+        <span class="kpi-src">기준 시나리오 · 전년 대비 +6.8%</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">디지털마케팅 시장 규모</span>
+        <span class="kpi-num">23.7<small>조 원</small></span>
+        <span class="kpi-src">2027년 기준안 · 범위 19.7~28.3조 원</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">광고산업 종사자</span>
+        <span class="kpi-num">75,860<small>명</small></span>
+        <span class="kpi-src">2024년 기준 · 문화체육관광부 「2025 광고산업조사」</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">한국디지털광고협회 회원사</span>
+        <span class="kpi-num">171<small>곳</small></span>
+        <span class="kpi-src">국내 169곳 지도 표시 · 해외 2곳 제외</span>
+      </div>
+    </div>
+
+    <a class="all-cta" href="https://koda-marketing-dashboard.vercel.app/dashboard/" target="_blank" rel="noopener">
+      <span>현황판 전체 열기</span>
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+    </a>
+  </header>
+
+  <section class="controls" aria-label="필터와 검색">
+    <div class="tabs" role="group" aria-label="분류">
+      <button class="tab" type="button" data-tab="all" aria-pressed="true">전체 (9)</button>
+      <button class="tab" type="button" data-tab="fav" aria-pressed="false">★ 즐겨찾기 (<span id="favCount">0</span>)</button>
+    </div>
+    <div class="searchrow">
+      <div class="search">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="서비스명 · 설명 검색 (예: 채용, 정책)" aria-label="서비스 검색">
+        <button class="clear" id="clearQ" type="button" aria-label="검색어 지우기" hidden>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <p class="count" aria-live="polite"><span id="shownCount">9</span>개</p>
+    </div>
+  </section>
+
+  <p class="empty" id="empty" hidden></p>
+
+  <section class="list" id="list" aria-label="아홉 가지 서비스">
+    <article class="card" data-slug="newsroom" data-kw="뉴스 뉴스룸 뉴스레터 핫뉴스 기사 협회 소식">
+      <div class="card-head">
+        <span class="badge">핫뉴스 매일 · 새 호 격주</span>
+        <button class="star" type="button" data-slug="newsroom" aria-pressed="false" aria-label="KODA 뉴스룸 즐겨찾기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span class="star-label">즐겨찾기</span>
+        </button>
+      </div>
+      <h2 class="name"><svg class="glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg><span>KODA 뉴스룸</span></h2>
+      <p class="desc">매일 바뀌는 핫뉴스와 격주로 발간되는 협회 뉴스레터 기사를 카테고리별·발간일별로 모아 보고, 검색으로 지난 기사까지 확인할 수 있습니다.</p>
+      <a class="open" href="https://koda-marketing-dashboard.vercel.app/dashboard/newsroom/" target="_blank" rel="noopener">
+        <span>열기</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </article>
+
+    <article class="card" data-slug="market" data-kw="시장 전망 광고비 온라인 통계 시나리오 매체">
+      <div class="card-head">
+        <span class="badge">분기 업데이트</span>
+        <button class="star" type="button" data-slug="market" aria-pressed="false" aria-label="디지털광고 시장 전망 즐겨찾기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span class="star-label">즐겨찾기</span>
+        </button>
+      </div>
+      <h2 class="name"><svg class="glyph" aria-hidden="true"><use href="#glyph-trending-up"></use></svg><span>디지털광고 시장 전망</span></h2>
+      <p class="desc">2027년 온라인 광고비와 디지털마케팅 시장을 시나리오별로 전망하고, 다른 광고 매체·종사자 현황과 함께 봅니다.</p>
+      <a class="open" href="https://koda-marketing-dashboard.vercel.app/dashboard/market/" target="_blank" rel="noopener">
+        <span>열기</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </article>
+
+    <article class="card" data-slug="policy" data-kw="정책 나침반 규제 지원사업 시행일 신청 마감 법령">
+      <div class="card-head">
+        <span class="badge">매월 업데이트</span>
+        <button class="star" type="button" data-slug="policy" aria-pressed="false" aria-label="회원사를 위한 정책 나침반 즐겨찾기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span class="star-label">즐겨찾기</span>
+        </button>
+      </div>
+      <h2 class="name"><svg class="glyph" aria-hidden="true"><use href="#glyph-flag"></use></svg><span>회원사를 위한 정책 나침반</span></h2>
+      <p class="desc">조심할 것과 챙길 것을 나눠, 시행일과 신청 마감 중심으로 정책이 사업에 닿는 방식을 정리했습니다.</p>
+      <a class="open" href="https://koda-marketing-dashboard.vercel.app/dashboard/policy/" target="_blank" rel="noopener">
+        <span>열기</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </article>
+
+    <article class="card" data-slug="events" data-kw="행사 캘린더 일정 세미나 컨퍼런스 글로벌">
+      <div class="card-head">
+        <span class="badge">매월 업데이트</span>
+        <button class="star" type="button" data-slug="events" aria-pressed="false" aria-label="광고·마케팅 행사 캘린더 즐겨찾기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span class="star-label">즐겨찾기</span>
+        </button>
+      </div>
+      <h2 class="name"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg><span>광고·마케팅 행사 캘린더</span></h2>
+      <p class="desc">협회 행사를 중심에 두고 업계 행사와 글로벌 행사까지, 한 해 주요 일정을 월별로 모아 보여줍니다.</p>
+      <a class="open" href="https://koda-marketing-dashboard.vercel.app/dashboard/events/" target="_blank" rel="noopener">
+        <span>열기</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </article>
+
+    <article class="card" data-slug="adjob" data-kw="애드잡 큐레이션 채용 구인 공고 일자리 광고대행사">
+      <div class="card-head">
+        <span class="badge">매일 업데이트</span>
+        <button class="star" type="button" data-slug="adjob" aria-pressed="false" aria-label="애드잡 큐레이션 즐겨찾기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span class="star-label">즐겨찾기</span>
+        </button>
+      </div>
+      <h2 class="name"><svg class="glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg><span>애드잡 큐레이션</span></h2>
+      <p class="desc">광고 대행사의 채용 공고를 모아 매일 갱신합니다. 직무와 회사 유형으로 골라 볼 수 있습니다.</p>
+      <a class="open" href="https://koda-marketing-dashboard.vercel.app" target="_blank" rel="noopener">
+        <span>열기</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </article>
+
+    <article class="card" data-slug="glossary" data-kw="용어집 용어 사전 AI 광고기술 마케팅">
+      <div class="card-head">
+        <span class="badge">매월 업데이트</span>
+        <button class="star" type="button" data-slug="glossary" aria-pressed="false" aria-label="AI광고마케팅 용어집 즐겨찾기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span class="star-label">즐겨찾기</span>
+        </button>
+      </div>
+      <h2 class="name"><svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg><span>AI광고마케팅 용어집</span></h2>
+      <p class="desc">디지털광고마케팅 현장에서 쓰는 AI·광고기술 용어를 쉽게 풀어 설명한 사전입니다.</p>
+      <a class="open" href="https://koda-marketing-dashboard.vercel.app/dashboard/glossary/" target="_blank" rel="noopener">
+        <span>열기</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </article>
+
+    <article class="card" data-slug="public-data" data-kw="공공자료 정부기관 학회 단체 보고서 통계">
+      <div class="card-head">
+        <span class="badge">매월 업데이트</span>
+        <button class="star" type="button" data-slug="public-data" aria-pressed="false" aria-label="공공자료 즐겨찾기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span class="star-label">즐겨찾기</span>
+        </button>
+      </div>
+      <h2 class="name"><svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg><span>공공자료</span></h2>
+      <p class="desc">정부기관·학회·단체가 2020년 이후 발간한 광고·마케팅 자료를 연도·분기·기관·키워드로 찾을 수 있습니다.</p>
+      <a class="open" href="https://koda-marketing-dashboard.vercel.app/dashboard/public-data/" target="_blank" rel="noopener">
+        <span>열기</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </article>
+
+    <article class="card" data-slug="ad-data" data-kw="광고자료 보고서 인사이트 성공사례 해외사례">
+      <div class="card-head">
+        <span class="badge">매월 업데이트</span>
+        <button class="star" type="button" data-slug="ad-data" aria-pressed="false" aria-label="광고자료 즐겨찾기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span class="star-label">즐겨찾기</span>
+        </button>
+      </div>
+      <h2 class="name"><svg class="glyph" aria-hidden="true"><use href="#glyph-tag"></use></svg><span>광고자료</span></h2>
+      <p class="desc">보고서·인사이트·성공사례와 해외사례 등 모두 84건을 유형·연도·회사별로 찾아볼 수 있습니다.</p>
+      <a class="open" href="https://koda-marketing-dashboard.vercel.app/dashboard/ad-data/" target="_blank" rel="noopener">
+        <span>열기</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </article>
+
+    <article class="card" data-slug="members" data-kw="회원사 지도 협회 회원 위치 명단">
+      <div class="card-head">
+        <span class="badge">매월 업데이트</span>
+        <button class="star" type="button" data-slug="members" aria-pressed="false" aria-label="(사)한국디지털광고협회 회원사 지도 즐겨찾기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span class="star-label">즐겨찾기</span>
+        </button>
+      </div>
+      <h2 class="name"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span>(사)한국디지털광고협회 회원사</span></h2>
+      <p class="desc">회원사 171곳 중 국내 169곳을 지도 위에 원으로 표시했습니다. 회사 규모와 위치를 한눈에 보고, 검색으로 바로 찾을 수 있습니다.</p>
+      <a class="open" href="https://koda-marketing-dashboard.vercel.app/dashboard/members/" target="_blank" rel="noopener">
+        <span>열기</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-src">숫자 출처: KOBACO 조사 기반 2027년 시나리오(기준안) · 문화체육관광부 「2025 광고산업조사」 · 한국디지털광고협회 회원사 명단</p>
+    <p class="foot-note">수록 시점 2026.12.25 · 최신 수치는 ‘현황판 전체 열기’에서 확인할 수 있습니다.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  var FAV_PREFIX = 'fav_';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var q = document.getElementById('q');
+  var clearQ = document.getElementById('clearQ');
+  var shown = document.getElementById('shownCount');
+  var favCount = document.getElementById('favCount');
+  var empty = document.getElementById('empty');
+  var activeTab = 'all';
+  var query = '';
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function readFav(slug) {
+    try { return window.localStorage.getItem(FAV_PREFIX + slug) === '1'; } catch (e) { return false; }
+  }
+  function writeFav(slug, on) {
+    try { window.localStorage.setItem(FAV_PREFIX + slug, on ? '1' : '0'); } catch (e) {}
+  }
+  function setStar(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var label = btn.querySelector('.star-label');
+    if (label) label.textContent = on ? '즐겨찾기됨' : '즐겨찾기';
+  }
+
+  var items = cards.map(function (card) {
+    var parts = [card.getAttribute('data-kw') || ''];
+    var els = card.querySelectorAll('.badge, .name, .desc');
+    for (var i = 0; i < els.length; i++) parts.push(els[i].textContent);
+    var star = card.querySelector('.star');
+    return {
+      el: card,
+      slug: card.getAttribute('data-slug'),
+      star: star,
+      hay: norm(parts.join(' '))
+    };
+  });
+
+  // 로드 시: 저장된 값만 읽는다(기본값을 쓰지 않음).
+  var favTotal = 0;
+  items.forEach(function (it) {
+    var on = readFav(it.slug);
+    setStar(it.star, on);
+    if (on) favTotal++;
+  });
+  favCount.textContent = String(favTotal);
+
+  function refreshFavTotal() {
+    var n = 0;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].star.getAttribute('aria-pressed') === 'true') n++;
+    }
+    favCount.textContent = String(n);
+  }
+
+  function apply() {
+    var n = 0;
+    var tokens = norm(query).split(' ').filter(Boolean);
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var okTab = activeTab === 'all' ? true : it.star.getAttribute('aria-pressed') === 'true';
+      var okQ = true;
+      for (var j = 0; j < tokens.length; j++) {
+        if (it.hay.indexOf(tokens[j]) === -1) { okQ = false; break; }
+      }
+      if (okTab && okQ) {
+        it.el.removeAttribute('hidden');
+        n++;
+      } else {
+        it.el.setAttribute('hidden', '');
+      }
+    }
+    shown.textContent = String(n);
+    if (n === 0) {
+      empty.textContent = (activeTab === 'fav' && tokens.length === 0)
+        ? '아직 즐겨찾기한 서비스가 없습니다. 카드의 즐겨찾기 버튼을 누르면 여기에 모입니다.'
+        : '조건에 맞는 서비스가 없습니다. 검색어를 바꿔 보세요.';
+      empty.removeAttribute('hidden');
+    } else {
+      empty.setAttribute('hidden', '');
+    }
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      activeTab = tab.getAttribute('data-tab');
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+      apply();
+      try { tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    });
+  });
+
+  document.getElementById('list').addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.star') : null;
+    if (!btn) return;
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    setStar(btn, on);
+    writeFav(btn.getAttribute('data-slug'), on);
+    refreshFavTotal();
+    if (activeTab === 'fav') apply();
+  });
+
+  q.addEventListener('input', function () {
+    query = q.value;
+    if (query) clearQ.removeAttribute('hidden'); else clearQ.setAttribute('hidden', '');
+    apply();
+  });
+
+  clearQ.addEventListener('click', function () {
+    q.value = '';
+    query = '';
+    clearQ.setAttribute('hidden', '');
+    apply();
+    q.focus();
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>

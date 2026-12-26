@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="(사)한국디지털광고협회 26년사 — 2000년부터 2026년까지, 세 시대 27개 연도의 주요 사건을 따라갑니다.">
+<title>(사)한국디지털광고협회 KODA 26년사</title>
+<style>
+  :root {
+    --ground: #F5F6F4;
+    --card: #FFFFFF;
+    --fill: #EDF0EC;
+    --text: #141815;
+    --quiet: #566059;
+    --faint: #8D968F;
+    --key: #0E5643;
+    --on-key: #FFFFFF;
+    --era1: #E4F0EA;
+    --era2: #C9E3D7;
+    --era3: #0E5643;
+    --on-era3: #FFFFFF;
+    --dot1: #5F9B85;
+    --dot2: #2C7E65;
+    --dot3: #0E5643;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101412;
+      --card: #1A1F1B;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F3F5F3;
+      --quiet: #B4BEB8;
+      --faint: #7F8983;
+      --key: #5CD3A3;
+      --on-key: #0B1F18;
+      --era1: rgb(92 211 163 / .14);
+      --era2: rgb(92 211 163 / .27);
+      --era3: #5CD3A3;
+      --on-era3: #0B1F18;
+      --dot1: #6FA895;
+      --dot2: #86C2AA;
+      --dot3: #5CD3A3;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p, ul { margin: 0; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  .glyph { display: inline-block; width: 20px; height: 20px; vertical-align: middle; flex: 0 0 auto; }
+  :focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 14px 16px calc(40px + env(safe-area-inset-bottom));
+    min-width: 0;
+  }
+
+  /* ── 상단 요약 헤더 ─────────────────────────────────── */
+  .hero { background: var(--card); border-radius: 20px; padding: 18px 18px 16px; }
+  .hero h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; text-wrap: balance; }
+  .lede { margin-top: 12px; font-size: 15.5px; line-height: 1.62; color: var(--quiet); letter-spacing: -0.005em; text-wrap: pretty; }
+  .lede-claim { display: block; margin-top: 7px; font-size: 16px; font-weight: 700; line-height: 1.55; color: var(--text); letter-spacing: -0.01em; }
+  .eras {
+    list-style: none; margin: 14px 0 0; padding: 12px 0 0;
+    border-top: 1px solid var(--fill);
+    display: grid; gap: 8px;
+  }
+  .era {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 7px; align-items: baseline; padding-left: 17px;
+    font-size: 15.5px; line-height: 1.5; color: var(--text);
+  }
+  .era::before {
+    content: ""; position: absolute; left: 1px; top: calc(.5em + 1px);
+    width: 8px; height: 8px; border-radius: 50%; background: var(--dot-c, var(--key));
+  }
+  .era-imck::before { --dot-c: var(--dot1); }
+  .era-koa::before  { --dot-c: var(--dot2); }
+  .era-koda::before { --dot-c: var(--dot3); }
+  .era-tag { font-weight: 800; color: var(--key); white-space: nowrap; }
+  .era-name { font-weight: 600; min-width: 0; }
+  .era-yrs { font-weight: 500; color: var(--quiet); white-space: nowrap; }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .kpi { background: var(--fill); border-radius: 14px; padding: 11px 12px 10px; min-width: 0; }
+  .kpi-label { display: block; font-size: 13.5px; font-weight: 600; color: var(--quiet); line-height: 1.3; }
+  .kpi-num { display: block; margin-top: 4px; font-size: 23px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; white-space: nowrap; }
+  .kpi-num small { font-size: 14px; font-weight: 700; letter-spacing: 0; margin-left: 1px; }
+  .kpi-num.is-range { font-size: 19px; padding-top: 3px; padding-bottom: 1px; }
+
+  /* ── 시대 탭 + 검색 (스크롤 시 상단 고정) ─────────────── */
+  .controls {
+    position: sticky; top: 0; z-index: 10;
+    margin: 12px -16px 0; padding: 8px 16px 10px;
+    background: var(--ground);
+  }
+  .tabs {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; min-width: 0;
+    margin: 0; padding: 2px 0 4px;
+  }
+  .tab {
+    min-width: 0; min-height: 44px; padding: 0 4px;
+    border: 0; border-radius: 999px;
+    background: var(--card); color: var(--text);
+    font-size: 15.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    text-align: center; overflow: hidden;
+    transition: transform .12s ease-out, background-color .12s ease-out, color .12s ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+  .searchrow { display: flex; align-items: center; gap: 10px; margin-top: 6px; min-width: 0; }
+  .search {
+    position: relative; flex: 1 1 auto; min-width: 0;
+    display: flex; align-items: center; gap: 4px;
+    min-height: 48px; padding: 0 2px 0 12px;
+    background: var(--card); border-radius: 14px;
+  }
+  .search:focus-within { box-shadow: 0 0 0 2px var(--key); }
+  .search > .glyph { color: var(--quiet); }
+  .search input {
+    flex: 1 1 auto; min-width: 0; height: 46px; padding: 0 4px;
+    border: 0; outline: none; background: transparent; color: var(--text);
+    font: inherit; font-size: 16px; appearance: none; -webkit-appearance: none;
+  }
+  .search input::placeholder { color: var(--quiet); opacity: 1; }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .clear {
+    flex: 0 0 auto; width: 44px; height: 44px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 12px; background: transparent; color: var(--quiet); cursor: pointer;
+  }
+  .clear:active { transform: scale(.97); }
+
+  /* ── 시대 안내 + 결과 수 · 정렬 ─────────────────────── */
+  .era-note {
+    margin-top: 10px; padding: 11px 14px; border-radius: 14px;
+    background: var(--fill); color: var(--text);
+    font-size: 15.5px; line-height: 1.55;
+  }
+  .era-note b { font-weight: 800; }
+
+  .resultbar {
+    display: flex; align-items: center;
+    flex-wrap: wrap; gap: 8px; margin-top: 12px; min-width: 0;
+  }
+  .count { font-size: 14.5px; color: var(--quiet); white-space: nowrap; margin-right: auto; }
+  .count b { color: var(--text); font-weight: 800; }
+
+  /* ── 연도 선택 드롭다운 ─────────────────────────────── */
+  .yearpick { position: relative; flex: 0 0 auto; display: inline-flex; min-width: 0; }
+  .yearpick select {
+    -webkit-appearance: none; appearance: none;
+    min-height: 44px; height: 44px; min-width: 120px;
+    padding: 0 38px 0 14px;
+    border: 0; border-radius: 12px;
+    background: var(--card); color: var(--text);
+    font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1.2;
+    cursor: pointer;
+    transition: background-color .12s ease-out, color .12s ease-out, transform .12s ease-out;
+  }
+  .yearpick select:active { transform: scale(.98); }
+  .yearpick select.is-active { background: var(--key); color: var(--on-key); }
+  .yearpick select option { background: var(--card); color: var(--text); font-weight: 600; }
+  .yearpick .yp-chev {
+    position: absolute; right: 11px; top: 50%; margin-top: -9px;
+    width: 18px; height: 18px; color: var(--quiet); pointer-events: none;
+  }
+  .yearpick select.is-active + .yp-chev { color: var(--on-key); }
+
+  .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; flex: 1 1 100%; max-width: none; }
+  .seg-btn {
+    display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
+    min-height: 44px; padding: 4px 10px;
+    border: 0; border-radius: 12px;
+    background: var(--card); color: var(--text);
+    font-size: 14.5px; font-weight: 700; cursor: pointer;
+    transition: transform .12s ease-out, background-color .12s ease-out, color .12s ease-out;
+  }
+  .seg-btn small { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .seg-btn:active { transform: scale(.98); }
+  .seg-btn[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .seg-btn[aria-pressed="true"] small { color: var(--on-key); }
+
+  /* ── 연도 타임라인 카드 ─────────────────────────────── */
+  .empty { margin: 20px 4px 4px; font-size: 15.5px; color: var(--quiet); line-height: 1.55; }
+  .timeline {
+    display: grid; gap: 12px; margin-top: 12px; align-items: start;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr));
+  }
+  .card {
+    position: relative; background: var(--card); border-radius: 20px;
+    padding: 12px 16px 15px 46px; min-width: 0;
+  }
+  .card.is-hit { animation: hitring 1.4s ease-out; }
+  @keyframes hitring {
+    0% { box-shadow: 0 0 0 0 var(--key); }
+    25% { box-shadow: 0 0 0 4px var(--key); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card.is-hit { animation: none; box-shadow: 0 0 0 3px var(--key); }
+  }
+  .rail {
+    position: absolute; left: 21px; top: 22px; bottom: 22px;
+    width: 2px; border-radius: 2px; background: var(--fill);
+  }
+  .dot {
+    position: absolute; left: 15px; top: 64px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--dot-c, var(--key));
+    box-shadow: 0 0 0 4px var(--card);
+  }
+  .card[data-era="imck"] .dot { --dot-c: var(--dot1); }
+  .card[data-era="koa"]  .dot { --dot-c: var(--dot2); }
+  .card[data-era="koda"] .dot { --dot-c: var(--dot3); }
+
+  .card-head { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; min-height: 44px; }
+  .era-badge {
+    display: inline-block; padding: 5px 11px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 700; line-height: 1.25; white-space: nowrap;
+  }
+  .badge-imck { background: var(--era1); color: var(--text); }
+  .badge-koa  { background: var(--era2); color: var(--text); }
+  .badge-koda { background: var(--era3); color: var(--on-era3); }
+
+  .star {
+    margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 44px; min-width: 44px; padding: 0 13px;
+    border: 0; border-radius: 999px; background: var(--fill); color: var(--quiet);
+    font-size: 14.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: transform .12s ease-out, background-color .12s ease-out, color .12s ease-out;
+  }
+  .star .glyph { width: 18px; height: 18px; }
+  .star .g-fill { display: none; }
+  .star[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .star[aria-pressed="true"] .g-line { display: none; }
+  .star[aria-pressed="true"] .g-fill { display: inline-block; }
+  .star:active { transform: scale(.97); }
+
+  .yr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 2px; }
+  .yr-num { font-size: 35px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+  .yr-theme { font-size: 16.5px; font-weight: 700; line-height: 1.4; color: var(--key); text-wrap: balance; }
+
+  .merged {
+    margin-top: 8px; padding: 9px 12px; border-radius: 12px;
+    background: var(--fill); font-size: 15.5px; line-height: 1.55; color: var(--text);
+  }
+  .merged b { color: var(--key); font-weight: 800; margin-right: 4px; }
+
+  .facts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; }
+  .facts li { position: relative; padding-left: 15px; font-size: 15.5px; line-height: 1.58; }
+  .facts li::before {
+    content: ""; position: absolute; left: 2px; top: .66em;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--key);
+  }
+
+  /* ── 관련 기사 (접기/펼치기) ─────────────────────────── */
+  .press-box { margin-top: 12px; border-top: 1px solid var(--fill); }
+  .press-box summary {
+    display: flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 0 2px; list-style: none; cursor: pointer;
+    font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--key);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .press-box summary::-webkit-details-marker { display: none; }
+  .press-box summary::before {
+    content: ""; flex: 0 0 auto; width: 16px; height: 16px; border-radius: 4px;
+    border: 1.8px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center 5px / 8px 1.8px no-repeat,
+                linear-gradient(currentColor, currentColor) center 9px / 8px 1.8px no-repeat,
+                linear-gradient(currentColor, currentColor) center 13px / 8px 1.8px no-repeat;
+  }
+  .press-box summary::after {
+    content: ""; flex: 0 0 auto; width: 8px; height: 8px; margin-left: 2px; margin-top: -4px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); transition: transform .18s ease-out, margin-top .18s ease-out;
+  }
+  .press-box[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  .press-box summary:active { opacity: .7; }
+  .press-list { list-style: none; margin: 0 0 2px; padding: 0 0 2px; display: grid; gap: 2px; }
+  .press-item { position: relative; padding-left: 14px; min-width: 0; }
+  .press-item + .press-item { border-top: 1px solid var(--fill); }
+  .press-item::before {
+    content: ""; position: absolute; left: 2px; top: 20px;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--faint);
+  }
+  .press-link {
+    display: grid; align-content: center; gap: 2px; min-height: 44px; padding: 7px 0;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+  }
+  .press-link:active .press-title { color: var(--key); }
+  .press-title {
+    display: block; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--text);
+    text-decoration: underline; text-decoration-color: var(--faint); text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .press-ext {
+    display: inline-block; width: 13px; height: 13px; margin-left: 3px; vertical-align: -1px;
+    color: var(--faint);
+  }
+  .press-meta { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--quiet); }
+
+  /* ── 하단 ───────────────────────────────────────────── */
+  .foot { margin-top: 24px; padding: 0 4px; display: grid; gap: 10px; justify-items: start; }
+  .official {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 18px; border-radius: 14px;
+    background: var(--key); color: var(--on-key);
+    font-size: 15.5px; font-weight: 800; text-decoration: none;
+    transition: transform .12s ease-out;
+  }
+  .official .glyph { width: 18px; height: 18px; }
+  .official:active { transform: scale(.98); }
+  .foot-src { font-size: 14px; color: var(--quiet); line-height: 1.65; }
+  .foot-note { font-size: 13.5px; color: var(--quiet); line-height: 1.6; }
+  .prompt-link {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: 14.5px; font-weight: 700; color: var(--key);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+
+  @media (max-width: 344px) {
+    .era { padding-left: 15px; column-gap: 6px; font-size: 14.5px; }
+    .era::before { left: 0; width: 7px; height: 7px; }
+  }
+
+  @media (min-width: 760px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .hero { padding: 22px 22px 20px; }
+    .hero h1 { font-size: 31px; }
+    .lede { font-size: 16px; }
+    .lede-claim { font-size: 16.5px; }
+    .era { font-size: 16px; }
+    .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .kpi-num { font-size: 25px; }
+    .kpi-num.is-range { font-size: 20px; }
+    .controls { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+    .tabs { gap: 10px; }
+    .tab { font-size: 16.5px; }
+    .yr-num { font-size: 37px; }
+    .facts li { font-size: 16px; }
+    .resultbar { flex-wrap: nowrap; }
+    .yearpick { margin-left: 12px; }
+    .seg { flex: 0 0 auto; width: 340px; }
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="glyph-star" viewBox="0 0 24 24"><path d="M12 3.4l2.68 5.43 5.99.87-4.34 4.23 1.03 5.97L12 17.08l-5.36 2.82 1.03-5.97L3.33 9.7l5.99-.87z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-star-fill" viewBox="0 0 24 24"><path d="M12 3.4l2.68 5.43 5.99.87-4.34 4.23 1.03 5.97L12 17.08l-5.36 2.82 1.03-5.97L3.33 9.7l5.99-.87z" fill="currentColor"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>(사)한국디지털광고협회 KODA 26년사</h1>
+    <p class="lede">오프라인에서 온라인으로 열리던 첫 길,<br>책상 위를 벗어나 손안으로 옮겨간 전환기,<br>그리고 AI가 모든 소비자와 연결되는 오늘까지.<span class="lede-claim">(사)한국디지털광고협회는 26년간 대한민국 광고마케팅의 중심을 이끌어 왔습니다.</span></p>
+
+    <ol class="eras" aria-label="세 시대 구분">
+      <li class="era era-imck"><span class="era-tag">제1기</span><span class="era-name">(사)한국인터넷마케팅협회(IMCK) <span class="era-yrs">· 2000~2010</span></span></li>
+      <li class="era era-koa"><span class="era-tag">제2기</span><span class="era-name">(사)한국온라인광고협회(KOA) <span class="era-yrs">· 2011~2020</span></span></li>
+      <li class="era era-koda"><span class="era-tag">제3기</span><span class="era-name">(사)한국디지털광고협회(KODA) <span class="era-yrs">· 2021~2026</span></span></li>
+    </ol>
+
+    <div class="kpis" aria-label="26년사 요약">
+      <div class="kpi">
+        <span class="kpi-label">기간</span>
+        <span class="kpi-num is-range">2000~2026</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">연도</span>
+        <span class="kpi-num">27<small>개</small></span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">시대</span>
+        <span class="kpi-num">3<small>개</small></span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">★ 관심 연도</span>
+        <span class="kpi-num"><span id="starCount">0</span><small>개</small></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="시대 탭과 검색">
+    <div class="tabs" role="group" aria-label="시대별 보기">
+      <button class="tab" type="button" data-tab="all" aria-pressed="true">전체</button>
+      <button class="tab" type="button" data-tab="imck" aria-pressed="false">1기</button>
+      <button class="tab" type="button" data-tab="koa" aria-pressed="false">2기</button>
+      <button class="tab" type="button" data-tab="koda" aria-pressed="false">3기</button>
+      <button class="tab" type="button" data-tab="star" aria-pressed="false">관심</button>
+    </div>
+    <div class="searchrow">
+      <div class="search">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="연도 · 키워드 · 행사명 · 기관명 검색" aria-label="연혁 검색">
+        <button class="clear" id="clearQ" type="button" aria-label="검색어 지우기" hidden>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <p class="era-note" id="eraNote" hidden></p>
+
+  <div class="resultbar">
+    <p class="count" aria-live="polite"><b id="shownCount">27</b>개 연도</p>
+    <div class="yearpick">
+      <select id="yearSelect" aria-label="연도 선택">
+        <option value="">전체 연도</option>
+      </select>
+      <svg class="glyph yp-chev" aria-hidden="true"><use href="#glyph-chevron"></use></svg>
+    </div>
+    <div class="seg" role="group" aria-label="정렬 순서">
+      <button class="seg-btn" type="button" data-sort="desc" aria-pressed="true"><span>최신순</span><small>2026→2000</small></button>
+      <button class="seg-btn" type="button" data-sort="asc" aria-pressed="false"><span>연대순</span><small>2000→2026</small></button>
+    </div>
+  </div>
+
+  <p class="empty" id="empty" hidden></p>
+
+  <section class="timeline" id="list" aria-label="연도별 연혁 27개">
+    <article class="card" id="y2026" data-year="2026" data-era="koda" data-kw="AI 광고마케팅 패스트트랙 네이버 카카오 구글 메타 AD-PASS KODAF KUDAF 공정거래 상근인력 20명 수출바우처 해외워크숍 마닐라">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koda">제3기 · KODA</span>
+        <button class="star" type="button" data-year="2026" aria-pressed="false" aria-label="2026년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2026</span><span class="yr-theme">제16회 정기총회 · AI 광고마케팅 패스트트랙</span></h2>
+      <ul class="facts">
+          <li>3/12 제16회 정기총회 개최 — 신규 분과 개설 승인, 대표자 세미나 계획 의결</li>
+          <li>5월 한국언론진흥재단 대학 디지털 광고 특강(15개 대학 20회, 741명)·2026 KODA 협회장배 골프대회, 6~11월 문체부 디지털 광고 인력 양성 사업 운영</li>
+          <li>8월 디지털 광고산업 공정거래 가이드라인·표준계약서 TF 발족(13개사), 9월 디지털 광고 불공정 거래 사례 조사(17개사 20건)</li>
+          <li>10/15 「AI 광고마케팅 패스트트랙」 세미나 개최 — 네이버·카카오·구글·메타 4사 참여(참석 143명), 2026 KODA 해외워크숍(필리핀 마닐라)</li>
+          <li>11월 디지털 광고 자율점검 서비스(AD-PASS) 정식 오픈, 「2027 AI 마케팅 트렌드 세미나」 개최</li>
+          <li>12월 2026 대한민국 대학생 디지털 광고제(KUDAF)·2026 대한민국 디지털 광고 대상(KODAF) 시상식 및 컨퍼런스 개최(세빛섬)</li>
+          <li>회원사 170~173개사·상근인력 20명 규모로 성장</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.brandbrief.co.kr/site/data/html/2026/06/05/2026060509949.html" target="_blank" rel="noopener"><span class="press-title">한국디지털광고협회, 디지털 마케터 실무 교육 접수… 정규직 채용 기회까지<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">브랜드브리프 · 06-05</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.brandbrief.co.kr/site/data/html/2026/10/16/2026101610428.html" target="_blank" rel="noopener"><span class="press-title">AI가 바꾼 디지털 마케팅 공식… 장윤석 네이버 실장 "운영보다 전략, 클릭보다 맥락"<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">브랜드브리프 · 10-16</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.biztribune.co.kr/news/articleView.html?idxno=364107" target="_blank" rel="noopener"><span class="press-title">기아·한국타이어·케이카 등 '대한민국 디지털 광고 대상' 수상<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">비즈트리뷴 · 12-10</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2025" data-year="2025" data-era="koda" data-kw="수출바우처 중진공 KOTRA KODAF KUDAF 회장 선출 호치민 정책연구반 대표자 세미나">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koda">제3기 · KODA</span>
+        <button class="star" type="button" data-year="2025" aria-pressed="false" aria-label="2025년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2025</span><span class="yr-theme">수출바우처 총괄수행기관 · 제4회 KODAF</span></h2>
+      <ul class="facts">
+          <li>1/1 중진공·KOTRA 수출바우처 홍보광고·홍보동영상 분야 총괄수행기관 운영 개시</li>
+          <li>3/13 제15회 정기총회, 7/3 임시총회 — 신임 회장 선출</li>
+          <li>7월 회원사 대표자 세미나, 8월 디지털 광고 정책연구반 발족, 11월 해외워크숍(베트남 호치민)</li>
+          <li>제4회 KODAF(794작 접수·330작 시상, 12/11)·제2회 KUDAF 개최, 회원사 168개사</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.koit.co.kr/news/articleView.html?idxno=201221" target="_blank" rel="noopener"><span class="press-title">한국디지털광고협회, '디지털광고 정책연구반' 킥오프미팅 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">정보통신신문 · 08-07</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://biz.heraldcorp.com/article/10633435" target="_blank" rel="noopener"><span class="press-title">산업부·코트라, '하반기 수출바우처 총괄수행기관 협의회' 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">헤럴드경제 · 12-10</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://theggnews.com/ko-kr/articles/24662" target="_blank" rel="noopener"><span class="press-title">"AI로 진화한 디지털 광고 산업의 미래" 2025 대한민국 디지털 광고 대상 성료<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">더글로벌기빙뉴스 · 12-13</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2024" data-year="2024" data-era="koda" data-kw="해외분과 신한카드 카자흐스탄 베트남광고협회 KUDAF 광고산업진흥법 국회 토론회 광고인 대회">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koda">제3기 · KODA</span>
+        <button class="star" type="button" data-year="2024" aria-pressed="false" aria-label="2024년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2024</span><span class="yr-theme">해외분과 신설 · 제1회 KUDAF</span></h2>
+      <ul class="facts">
+          <li>3/14 제14회 정기총회 — 해외분과 신설 의결 (6/4 발족, 6개 분과 완성)</li>
+          <li>6월 광고산업진흥법 제정 대응 추진단 구성 — 7/4 광고인 대회·7/31 국회 토론회 개최</li>
+          <li>8월 신한카드 회원사 전용 광고비 결제 제휴 의결·9월 MOU, 10월 카자흐스탄 해외세미나·12월 베트남광고협회 MOU, 12/12 제1회 KUDAF·제3회 KODAF</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://zdnet.co.kr/view/?no=20240314124913" target="_blank" rel="noopener"><span class="press-title">디지털광고협회, 정기총회 개최..."전문인력 양성"<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">ZDNet Korea · 03-14</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://brandbrief.co.kr/site/data/html/2024/09/03/2024090307249.html" target="_blank" rel="noopener"><span class="press-title">한국디지털광고협회, 신한카드와 회원사 맞춤형 카드 출시 MOU<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">브랜드브리프 · 09-03</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.madtimes.co.kr/news/articleView.html?idxno=22588" target="_blank" rel="noopener"><span class="press-title">한국디지털광고협회, 대한민국 디지털 광고 대상(KODAF) 시상식 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">매드타임스 · 12-13</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2023" data-year="2023" data-era="koda" data-kw="문체부 이관 정관 개정 구글코리아 MOU 싱가포르 KODAF 운영위원회">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koda">제3기 · KODA</span>
+        <button class="star" type="button" data-year="2023" aria-pressed="false" aria-label="2023년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2023</span><span class="yr-theme">주무부처 문체부 이관 · 제2회 KODAF</span></h2>
+      <ul class="facts">
+          <li>3/9 제13회 정기총회 — 정관 개정(이사 30인 이내)과 주무부처를 과기정통부→문체부로 변경 승인</li>
+          <li>5/25 주무관청 이관 신청, 11월 싱가포르 세미나서 구글코리아와 해외진출 MOU</li>
+          <li>제2회 KODAF(462작 접수·114작 시상) 개최, 운영위원회 분기 1회 정례화</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.brandbrief.co.kr/site/data/html/2023/03/09/2023030905864.html" target="_blank" rel="noopener"><span class="press-title">디지털광고협회 정기총회, 제7대 목영도 회장 선출<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">브랜드브리프 · 03-09</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://brandbrief.co.kr/site/data/html/2023/11/27/2023112706491.html" target="_blank" rel="noopener"><span class="press-title">한국디지털광고협회, 구글코리아와 국내 광고 기업 해외 진출 지원 MOU<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">브랜드브리프 · 11-27</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://brandbrief.co.kr/site/data/html/2023/12/14/2023121406542.html" target="_blank" rel="noopener"><span class="press-title">그랑몬스터·드림인사이트, 2023 대한민국 디지털 광고 대상 그랑프리 영예<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">브랜드브리프 · 12-14</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2022" data-year="2022" data-era="koda" data-kw="KODAF 디지털 광고 대상 온라인 맞춤형 광고 가이드라인 방송광고판매대행법 콘텐츠 분과">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koda">제3기 · KODA</span>
+        <button class="star" type="button" data-year="2022" aria-pressed="false" aria-label="2022년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2022</span><span class="yr-theme">제1회 대한민국 디지털 광고 대상(KODAF)</span></h2>
+      <ul class="facts">
+          <li>3/10 제12회 비대면 정기총회 — 온라인광고대상을 디지털광고대상으로 통합 추진 의결, 콘텐츠 분과 추진위 구성</li>
+          <li>8/4 제40회 이사회 — 신임 임원 선임과 온라인 맞춤형 광고 가이드라인·방송광고판매대행법 개정 논의</li>
+          <li>12/8 제1회 대한민국 디지털 광고 대상(KODAF) 개최 — 214작 출품, 323명 참석</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.inews24.com/view/1522719" target="_blank" rel="noopener"><span class="press-title">개인정보위, 온라인 맞춤형 광고 개선 나선다<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">아이뉴스24 · 09-27</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://byline.network/2022/09/%eb%94%94%ec%a7%80%ed%84%b8-%ea%b4%91%ea%b3%a0-%eb%af%b8%eb%94%94%ec%96%b4%e3%83%bb%ed%94%8c%eb%9e%ab%ed%8f%bc-%eb%93%b1-%eb%94%94%ec%a7%80%ed%84%b8-%eb%b6%84%ec%95%bc-%ed%95%b5%ec%8b%ac" target="_blank" rel="noopener"><span class="press-title">“디지털 광고, 미디어・플랫폼 등 디지털 분야 핵심 재원”<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">바이라인네트워크 · 09-30</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.brandbrief.co.kr/site/data/html/2022/12/09/2022120905670.html" target="_blank" rel="noopener"><span class="press-title">한국디지털광고협회, '2022년 대한민국 디지털 광고 대상 시상식' 열어<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">브랜드브리프 · 12-09</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2021" data-year="2021" data-era="koda" data-kw="KODA 디지털광고협회 명칭 변경 법인등기 마더브레인 로고 디지털경제연합 대선 정책제안서">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koda">제3기 · KODA</span>
+        <button class="star" type="button" data-year="2021" aria-pressed="false" aria-label="2021년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2021</span><span class="yr-theme">(사)한국디지털광고협회(KODA) 출범</span></h2>
+      <ul class="facts">
+          <li>3/11 제11회 온라인 정기총회 — (사)한국디지털광고협회(KODA) 명칭 변경·목영도 초대 회장</li>
+          <li>5/3 명칭·목적 변경 법인등기(5/6 사업자등록증·5/7 허가증), 마더브레인 기부로 새 로고</li>
+          <li>11/11 7개 협·단체 「디지털경제연합」 출범 및 대선 정책제안서 발표</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://zdnet.co.kr/view/?no=20210311202848" target="_blank" rel="noopener"><span class="press-title">한국온라인광고협회 새 이름 '한국디지털광고협회'...목영도 회장 선임<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">ZDNet Korea · 03-11</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.ikoreanspirit.com/news/articleView.html?idxno=64279" target="_blank" rel="noopener"><span class="press-title">한국디지털광고협회, '2021대한민국 디지털애드어워즈' 온라인으로 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">K스피릿 · 07-22</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/20211111000252" target="_blank" rel="noopener"><span class="press-title">디지털경제연합 출범, 제20대 대선 공약제안서 발표<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 11-11</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2020" data-year="2020" data-era="koa" data-kw="K-AD 비전 코로나 서면 총회 시상식 TFT 데이터3법 정책연구반 분과 신설">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koa">제2기 · KOA</span>
+        <button class="star" type="button" data-year="2020" aria-pressed="false" aria-label="2020년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2020</span><span class="yr-theme">출범 10주년 &#x27;K-AD&#x27; 비전 선언</span></h2>
+      <ul class="facts">
+          <li>3/12 제10회 정기총회 — 코로나19로 서면 개최(139개사 중 46개사 회신), 출범 10주년 &#x27;K-AD&#x27; 비전 선언</li>
+          <li>11/5 제34회 이사회 — 자체 온라인광고 시상식 신설 TFT 구성과 협회명 변경 의견수렴 착수</li>
+          <li>2월 데이터3법 세미나, 10월 제4회 온라인광고 정책연구반 운영 및 분과 신설 추진</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 2건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.ddaily.co.kr/page/view/2020031613451010671" target="_blank" rel="noopener"><span class="press-title">국내 온라인광고, 오프라인 규모 앞지른다…올해 7조7056억원<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">디지털데일리 · 03-16</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.ikoreanspirit.com/news/articleView.html?idxno=61272" target="_blank" rel="noopener"><span class="press-title">‘2020 대한민국 온라인광고대상’ 9일 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">K스피릿 · 12-10</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2019" data-year="2019" data-era="koa" data-kw="정기호 나스미디어 동탑산업훈장 AdAsia 정부광고법 수수료체계 채용박람회 국회 세미나">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koa">제2기 · KOA</span>
+        <button class="star" type="button" data-year="2019" aria-pressed="false" aria-label="2019년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2019</span><span class="yr-theme">동탑산업훈장 · 정부광고법 수수료체계</span></h2>
+      <ul class="facts">
+          <li>3/7 제9회 정기총회 — 목영도 회장 연임 및 「정부광고법 수수료체계」 발표</li>
+          <li>정기호 나스미디어 대표 동탑산업훈장 수훈, AdAsia 2023 한국 개최 유치 추진</li>
+          <li>4·9월 국회 세미나(온라인동영상 광고플랫폼·의료광고 자율심의), 7월 앱광고 민관협의회, 11월 채용박람회 개최</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 1건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.brandbrief.co.kr/site/data/html/2019/03/07/2019030701711.html" target="_blank" rel="noopener"><span class="press-title">2019년 광고 시장, 온라인 비중 43% 전망… "콘텐츠 담은 동영상으로 차별화 해야"<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">브랜드브리프 · 03-07</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2018" data-year="2018" data-era="koa" data-kw="회원 자격 서면 임시총회 재선출 한국광고학회 뉴딜일자리">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koa">제2기 · KOA</span>
+        <button class="star" type="button" data-year="2018" aria-pressed="false" aria-label="2018년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2018</span><span class="yr-theme">회원 자격 정비 · 회장 재선출</span></h2>
+      <ul class="facts">
+          <li>3/15 제8회 정기총회 — 회원 자격 규정 정비와 활동 중단 회원사 29개사 정리, 신규 가입 문턱 완화</li>
+          <li>4/1 회장 소속사 변경으로 회장직 상실 → 5월 서면 임시총회(120개사 중 69개사 동의)로 재선출</li>
+          <li>9/20 한국광고학회 업무협약, 10월 서울시 뉴딜일자리 온라인광고 기획 전문가 과정 시작</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 2건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=02312406619143976" target="_blank" rel="noopener"><span class="press-title">한국온라인광고협회(KOA), '광고시장 공정경쟁' 등 3대 사업 추진<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">이데일리 · 03-16</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.itbiznews.com/news/articleView.html?idxno=7549" target="_blank" rel="noopener"><span class="press-title">KOA, '2018년 정기총회'서 3대 핵심계획안 발표<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">IT비즈뉴스 · 03-19</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2017" data-year="2017" data-era="koa" data-kw="목영도 호치민 베트남 서밋 시장 분석 전망 전세 전환">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koa">제2기 · KOA</span>
+        <button class="star" type="button" data-year="2017" aria-pressed="false" aria-label="2017년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2017</span><span class="yr-theme">목영도 회장 취임 · 베트남 해외세미나</span></h2>
+      <ul class="facts">
+          <li>3/2 제7회 정기총회 — 작시스코리아 목영도 회장 취임(127개사 중 85개사 성원)</li>
+          <li>10월 베트남 호치민 해외세미나 — 수교 25주년 기념 한-베트남 디지털광고 서밋 개최</li>
+          <li>12월 온라인광고 산업 동향 조사와 「2017 온라인광고 시장 분석 및 전망」 발간, 사무실 전세 전환</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.enewstoday.co.kr/news/articleView.html?idxno=1011784" target="_blank" rel="noopener"><span class="press-title">2017 한국온라인광고협회 제7회 정기총회 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">이뉴스투데이 · 02-23</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/20170309000320" target="_blank" rel="noopener"><span class="press-title">목영도 작시스코리아 대표, 한국온라인광고협회 4대 회장 취임<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 03-09</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.dt.co.kr/article/11134639" target="_blank" rel="noopener"><span class="press-title">KISA, 2017 대한민국 온라인광고제 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">디지털타임스 · 12-07</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2016" data-year="2016" data-era="koa" data-kw="유공광고인 애드미션 온라인광고제 미래부장관상 한국인터넷진흥원장상 협회장상 분쟁조정 소셜미디어 PD교육">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koa">제2기 · KOA</span>
+        <button class="star" type="button" data-year="2016" aria-pressed="false" aria-label="2016년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2016</span><span class="yr-theme">유공광고인 포상 · 대한민국 온라인광고제</span></h2>
+      <ul class="facts">
+          <li>11월 유공광고인 포상(애드미션 등 3개사, 대통령·장관 표창), 12월 「2016 대한민국 온라인광고제」 개최 — 12개 시상(미래부장관상·한국인터넷진흥원장상·협회장상)</li>
+          <li>분쟁조정 1,279건으로 역대 최다 처리 (이듬해 한국인터넷진흥원 이관)</li>
+          <li>3/3 제6회 정기총회(대표 100여명 참석), 9월 청년 소셜미디어 PD교육과정 개설, 회원사 125개사로 확대</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 2건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.ajunews.com/view/20160629082643408" target="_blank" rel="noopener"><span class="press-title">한국온라인광고협회(KOA), '2016 상반기 대표자 세미나' 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">아주경제 · 06-29</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.ajunews.com/view/20161209151419803" target="_blank" rel="noopener"><span class="press-title">KISA, 2016 대한민국 온라인광고제(KOAF) 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">아주경제 · 12-09</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2015" data-year="2015" data-era="koa" data-kw="온라인모바일광고협회 개명 분과 개편 분쟁조정 빅데이터 자율점검위원회">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koa">제2기 · KOA</span>
+        <button class="star" type="button" data-year="2015" aria-pressed="false" aria-label="2015년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2015</span><span class="yr-theme">분과 4개 개편 · 명칭 변경 의결</span></h2>
+      <ul class="facts">
+          <li>3/19 제5회 정기총회 — 분과 6→4개 개편 및 &#x27;한국온라인모바일광고협회&#x27; 개명 의결(약칭 KOA 유지, 이듬해 환원)</li>
+          <li>온라인광고분쟁조정 843건 처리 (조정성공률 82%)</li>
+          <li>10월 빅데이터 광고비즈니스모델 세미나·온라인광고 자율점검위원회 운영</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 2건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/20150403000103" target="_blank" rel="noopener"><span class="press-title">[이슈분석]모바일 중심 페이스북 국내 광고시장 다크호스<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 04-05</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.the-pr.co.kr/news/articleView.html?idxno=13960" target="_blank" rel="noopener"><span class="press-title">광고시장에 필요한 '모바일 친화력'<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">더피알 · 12-10</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2014" data-year="2014" data-era="koa" data-kw="김유탁 윤영찬 코바코 비상대책위원회 박천성 공정거래위원회 신고 온라인광고제 KOAF">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koa">제2기 · KOA</span>
+        <button class="star" type="button" data-year="2014" aria-pressed="false" aria-label="2014년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2014</span><span class="yr-theme">코바코 대응 · 제1회 대한민국 온라인광고제</span></h2>
+      <ul class="facts">
+          <li>3/20 제4회 정기총회 — 김유탁 회장 취임(윤영찬 네이버 부회장 신임 이사)</li>
+          <li>코바코 온라인·모바일 확장 저지 비상대책위원회 구성(위원장 박천성) 및 방통위 의견 제출</li>
+          <li>9/25 이사회 — 구글 수수료 미지급 건 공정거래위원회 신고 의결, 11월 「2014 대한민국 온라인광고제(KOAF)」 개최</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.newscj.com/news/articleView.html?idxno=232011" target="_blank" rel="noopener"><span class="press-title">한국온라인광고협회, 3대 회장에 김유탁 애드미션 대표<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">천지일보 · 03-20</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.etoday.co.kr/news/view/939974" target="_blank" rel="noopener"><span class="press-title">[IT산업 정책좌담회] "온라인 광고야말로 창조경제 산업"<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">이투데이 · 06-27</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.inews24.com/view/871508" target="_blank" rel="noopener"><span class="press-title">온라인광고협회, 공정위에 구글 '불공정행위' 신고<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">아이뉴스24 · 12-19</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2013" data-year="2013" data-era="koa" data-kw="서건 정관 개정 온라인광고마케팅대상 구글 수수료 공문 인터넷신문광고 자율규약 모바일광고플랫폼 인증위원회">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koa">제2기 · KOA</span>
+        <button class="star" type="button" data-year="2013" aria-pressed="false" aria-label="2013년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2013</span><span class="yr-theme">정관 전면개정 · 제1회 온라인광고마케팅대상</span></h2>
+      <ul class="facts">
+          <li>3/28 제3회 정기총회 — 서건 회장 취임과 정관 전면개정(4/22 주무관청 허가)</li>
+          <li>6/20 이사회 — 구글 수수료 미지급·언론재단 수수료·대행사 물량 상생 관련 업계 공동 공문 발송 의결</li>
+          <li>4/25 모바일광고플랫폼 인증위원회 구성, 11월 인터넷신문광고 자율규약 공동선포, 12/17 제1회 온라인광고마케팅대상 시상식(AT센터 그랜드홀)</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/201307260410" target="_blank" rel="noopener"><span class="press-title">구글 수수료 정책 변경에 온라인 광고업계 "새우등 터진다"<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 07-28</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.inews24.com/view/789014" target="_blank" rel="noopener"><span class="press-title">온광협·인신협, 인터넷신문 광고 자율 규약 제정<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">아이뉴스24 · 12-03</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.etoday.co.kr/news/view/839584" target="_blank" rel="noopener"><span class="press-title">인크로스 '다윈', 2013 온라인광고마케팅대상 수상<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">이투데이 · 12-18</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2012" data-year="2012" data-era="koa" data-kw="표준계약서 표준약관 방통위 디지털마케팅연구회 모바일광고대상 실무가이드라인 수석부회장사 사무국 직제">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koa">제2기 · KOA</span>
+        <button class="star" type="button" data-year="2012" aria-pressed="false" aria-label="2012년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2012</span><span class="yr-theme">검색광고 표준계약서 · 분쟁조정 상시 운영</span></h2>
+      <ul class="facts">
+          <li>1/26 제5회 이사회 — 수석부회장사 직위 신설 확정, 5월 사무국 3팀·6개 분과·4개 위원회 직제 정비, 5/17 제2회 정기총회 개최</li>
+          <li>2월 온라인광고 디지털마케팅연구회 발족(70~80명 참여) → 업계·학계 공동 연구와 법제도 연구회 발족 논의, 3월 분쟁조정위원회 상시 운영 개시</li>
+          <li>7/17 방통위와 「검색광고 대행 표준계약서·표준약관」 발표(78개 업체 참여), 9월 「온라인광고 실무가이드라인」 초안·모바일광고 표준화 중간보고, 제1회 모바일광고대상 시상</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/201204240136" target="_blank" rel="noopener"><span class="press-title">스마트시대 마케팅 비법은? '디지털광고 마케팅 콘퍼런스' 열려<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 04-25</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.etoday.co.kr/news/view/609774" target="_blank" rel="noopener"><span class="press-title">방통위, 검색광고 대행 표준계약서 및 약관 마련<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">이투데이 · 07-17</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.newspim.com/news/view/20120920000429" target="_blank" rel="noopener"><span class="press-title">방통위, 대한민국 모바일광고 대상 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">뉴스핌 · 09-20</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2011" data-year="2011" data-era="koa" data-kw="통합 창립총회 정기호 한국광고문화회관 설립인가 법인성립 모바일광고플랫폼인증 시범사업 IMCK KIADO 인터넷매체협의회 온라인광고협회">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-koa">제2기 · KOA</span>
+        <button class="star" type="button" data-year="2011" aria-pressed="false" aria-label="2011년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2011</span><span class="yr-theme">3단체 통합 · 한국온라인광고협회(KOA) 창립</span></h2>
+        <p class="merged"><b>통합 3단체</b> — (사)한국인터넷마케팅협회(IMCK)·(사)한국인터넷광고심의기구(KIADO)·인터넷매체협의회</p>
+      <ul class="facts">
+          <li>8/11 발기인 모임(10인) → 8/17 한국광고문화회관 창립총회 — 정관 채택·초대 임원 선임·사업계획 승인, 설립준비위원장 정기호 초대 회장 취임</li>
+          <li>4월 설립준비위원회 구성(1~5차) → 8/30 설립인가·9/15 법인성립 등기, 초대 이사 9인·감사 1인</li>
+          <li>10월 모바일광고플랫폼인증제 시범사업 실시, 통합 후 사업을 법·제도·광고표준·광고조사·광고교육 4개 축으로 재편</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 2건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/201108170245" target="_blank" rel="noopener"><span class="press-title">온라인 광고기업들 한목소리...한국온라인광고협회 출범<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 08-17</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.dt.co.kr/article/10668118" target="_blank" rel="noopener"><span class="press-title">방통위, `모바일광고 플랫폼 인증제` 도입<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">디지털타임스 · 09-26</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2010" data-year="2010" data-era="imck" data-kw="최형우 분쟁조정위원회 출범 인터넷광고 보고서 KNP 해외 세미나 정담회">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2010" aria-pressed="false" aria-label="2010년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2010</span><span class="yr-theme">온라인광고분쟁조정위원회 출범</span></h2>
+      <ul class="facts">
+          <li>최형우 회장 취임 및 「2010 인터넷광고 보고서」 발표 (검색광고 중심의 성장 부각)</li>
+          <li>온라인광고분쟁조정위원회 출범·운영</li>
+          <li>10월 KNP 조사 세미나, 11월 해외 세미나, 12월 인터넷광고 전문가 초청 정담회 개최</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 2건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etoday.co.kr/news/view/295122" target="_blank" rel="noopener"><span class="press-title">방통위, 온라인 광고 분쟁조정 위원회 출범<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">이투데이 · 03-08</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://pulse.mk.co.kr/news/all/4802592" target="_blank" rel="noopener"><span class="press-title">Internet Ads to Top $1.34 billion This Year<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">매일경제(영문 Pulse) · 11-09</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2009" data-year="2009" data-era="imck" data-kw="김남호 유통기반 방통위 분쟁조정 시범운영 인터넷코리아 컨퍼런스">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2009" aria-pressed="false" aria-label="2009년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2009</span><span class="yr-theme">온라인광고분쟁조정제도 도입</span></h2>
+      <ul class="facts">
+          <li>김남호 5대 회장 취임, 1월 방통위 「인터넷광고 유통기반조성 사업」 수행</li>
+          <li>7월 온라인광고분쟁조정제도 도입 정책세미나 → 8~12월 온라인광고분쟁조정위원회 시범운영</li>
+          <li>12월 인터넷코리아 컨퍼런스(인터넷산업 상생협력 선언)와 유통기반 정책세미나 개최</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.dt.co.kr/article/10476117" target="_blank" rel="noopener"><span class="press-title">인터넷마케팅협회장 최형우씨 취임<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">디지털타임스 · 07-22</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/200908130224" target="_blank" rel="noopener"><span class="press-title">온라인광고 피해구제 쉽고 빨라진다<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 08-13</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://zdnet.co.kr/view/?no=20091116111050" target="_blank" rel="noopener"><span class="press-title">인터넷광고시장, 올해 '플러스' 성장<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">ZDNet Korea · 11-16</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2008" data-year="2008" data-era="imck" data-kw="박상현 광고단가표준 TTA 최종보고서 KNP">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2008" aria-pressed="false" aria-label="2008년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2008</span><span class="yr-theme">광고단가표준 최종보고서</span></h2>
+      <ul class="facts">
+          <li>1월 「2007 광고단가표준 최종보고서」와 TTA 최종 발표 완료</li>
+          <li>3월 박상현 4대 회장 취임</li>
+          <li>6·10월 인터넷마케팅포럼, 11월 KNP 조사 세미나 개최 및 심의기구 자체 운영 체계 정비</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 1건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.hankookilbo.com/news/article/200802271520216032" target="_blank" rel="noopener"><span class="press-title">수혜 1순위 NHN·다음 기대하시라<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">한국일보 · 02-27</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2007" data-year="2007" data-era="imck" data-kw="KIADO 오창호 창립총회 사전심의 사후심의 모니터링 TTA 부정클릭 골프대회">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2007" aria-pressed="false" aria-label="2007년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2007</span><span class="yr-theme">(사)한국인터넷광고심의기구(KIADO) 창립</span></h2>
+      <ul class="facts">
+          <li>1/4 (사)한국인터넷광고심의기구(KIADO) 창립총회(1대 오창호 회장) → 5월 정통부 허가·법인설립등기</li>
+          <li>6월 인터넷광고 사전심의 접수·심의 시행, 7월 모니터링 및 사후심의 개시</li>
+          <li>TTA(정보통신표준화) 사업 수탁으로 노출·검색광고 단가 표준안과 부정클릭 대응 연구, 3월 협회장배 골프대회 시작</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/200701240078" target="_blank" rel="noopener"><span class="press-title">인터넷광고 자율 심의기구 출범<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 01-25</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.dt.co.kr/article/10353557" target="_blank" rel="noopener"><span class="press-title">팝업 광고 3개 이내로 제한<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">디지털타임스 · 06-01</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.joongang.co.kr/article/2972587" target="_blank" rel="noopener"><span class="press-title">(주)디엔에이소프트, '2007 인터넷 마케팅 대상' 통해 서비스 효과 입증<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">중앙일보 · 12-07</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2006" data-year="2006" data-era="imck" data-kw="홍원의 자율심의기구 KIADO 심의 표준화 가이드라인 공청회 한국광고대회">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2006" aria-pressed="false" aria-label="2006년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2006</span><span class="yr-theme">자율심의기구 설립 준비</span></h2>
+      <ul class="facts">
+          <li>1월 제5차 정기총회에서 홍원의 3대 회장 취임</li>
+          <li>5월 인터넷광고 표준화 가이드라인 제정·자율심의기구 창립 공청회 → 8월 한국인터넷광고심의기구 설립준비위원회 발족</li>
+          <li>11월 한국광고대회, 12월 Web Award Korea·대한민국 인터넷 대상 등 업계 행사 연계</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.donga.com/news/Economy/article/all/20060112/8265306/1" target="_blank" rel="noopener"><span class="press-title">[경제계 인사]한국인터넷마케팅협회 홍원의 씨<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">동아일보 · 01-12</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.edaily.co.kr/news/read?OutLnkChk=Y&amp;mediaCodeNo=257&amp;newsId=02286166579852200" target="_blank" rel="noopener"><span class="press-title">'청바지 벗기는..' 선정·폭력 인터넷 광고 사라진다<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">이데일리 · 05-24</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.hani.co.kr/arti/economy/economy_general/144198.html" target="_blank" rel="noopener"><span class="press-title">문광부,'인터넷 광고산업'세미나 열어<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">한겨레 · 07-26</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2005" data-year="2005" data-era="imck" data-kw="인터넷광고교육 아카데미 KNP 기반조성 연구 표준화">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2005" aria-pressed="false" aria-label="2005년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2005</span><span class="yr-theme">제1회 인터넷광고교육 (인력양성 출발)</span></h2>
+      <ul class="facts">
+          <li>3월 제1회 인터넷광고교육 실시 (30명 수료 — 협회 인력양성 과정의 출발)</li>
+          <li>기술측정·효과측정·자율심의 3대 표준화 추진 및 「인터넷광고 활성화를 위한 기반조성 방안 연구」 수행</li>
+          <li>4·7·10월 제9~11회 인터넷마케팅포럼과 9월 KNP 조사 세미나 개최</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 1건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/200501240098" target="_blank" rel="noopener"><span class="press-title">인터넷 자율규제 역량 키운다<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 01-25</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2004" data-year="2004" data-era="imck" data-kw="이상경 한국광고단체연합회 자율심의 공청회 표준화 홍원의 정기호 미디어분과">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2004" aria-pressed="false" aria-label="2004년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2004</span><span class="yr-theme">2대 회장 취임 · 자율심의 기반 마련</span></h2>
+      <ul class="facts">
+          <li>4월 이상경 2대 회장 취임 및 한국광고단체연합회 정식 회원 가입(의결권 확보)</li>
+          <li>인터넷광고 표준화포럼(홍원의)·인터넷자율심의위원회(정기호) 구성, 12월 미디어분과 신설과 월례 이사회 정착</li>
+          <li>6월 인터넷광고 자율심의 운영계획 수립, 12/3 인터넷광고 표준화 공청회 개최</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 2건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/200404140006" target="_blank" rel="noopener"><span class="press-title">인터넷마케팅협회 새 회장에 이상경씨<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 04-14</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/200404260012" target="_blank" rel="noopener"><span class="press-title">새 선장 맞은 인터넷마케팅協 과제는...<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 04-27</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2003" data-year="2003" data-era="imck" data-kw="표준화 포럼 페스티벌 분과 광고 미디어렙 이메일 리서치 모바일">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2003" aria-pressed="false" aria-label="2003년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2003</span><span class="yr-theme">인터넷광고 표준화 포럼 발족</span></h2>
+      <ul class="facts">
+          <li>6월 「인터넷광고 표준화 포럼」 발족 (제6회 인터넷마케팅포럼과 연계)</li>
+          <li>광고·미디어렙·이메일·리서치·모바일 등 6개 분과 체계로 회원 활동 조직</li>
+          <li>10~11월 2003 인터넷마케팅 페스티벌 개최</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/200301160249" target="_blank" rel="noopener"><span class="press-title">인터넷마케팅協, 인터넷광고표준화 선정<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 01-17</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.inews24.com/view/91592" target="_blank" rel="noopener"><span class="press-title">한국인터넷마케팅협회 오픈 포럼 29일 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">아이뉴스24 · 05-27</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/200306250065" target="_blank" rel="noopener"><span class="press-title">인터넷마케팅표준화포럼 26일 발족<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 06-26</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2002" data-year="2002" data-era="imck" data-kw="정보통신부 법인설립등기 KNP 조사 세미나">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2002" aria-pressed="false" aria-label="2002년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2002</span><span class="yr-theme">정보통신부 허가 · 법인 설립</span></h2>
+      <ul class="facts">
+          <li>7월 주무관청(구 정보통신부) 허가 및 법인설립등기 완료</li>
+          <li>3~10월 3~5회 인터넷마케팅포럼 개최</li>
+          <li>10월 「2002 KNP(Korea Netizen Profile) 조사 세미나」 개최</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/200203290134" target="_blank" rel="noopener"><span class="press-title">"정의·가이드라인 규정 시급"-인터넷마케팅 포럼<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 03-30</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/200204250218" target="_blank" rel="noopener"><span class="press-title">전경련 산하 인터넷마케팅협의회 사단법인으로 새출발<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 04-26</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.dt.co.kr/article/10148317" target="_blank" rel="noopener"><span class="press-title">인터넷마케팅협회 페스티벌 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">디지털타임스 · 12-05</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2001" data-year="2001" data-era="imck" data-kw="창립총회 김태윤 초대회장 CEO포럼 윤리강령 인터넷마케팅포럼">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2001" aria-pressed="false" aria-label="2001년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2001</span><span class="yr-theme">(사)한국인터넷마케팅협회(IMCK) 창립</span></h2>
+      <ul class="facts">
+          <li>4/10 (사)한국인터넷마케팅협회(IMCK) 창립총회 개최 — 초대 김태윤 회장 취임</li>
+          <li>6~10월 1~3차 CEO 포럼과 1·2회 인터넷마케팅포럼 개최</li>
+          <li>9월 「한국인터넷마케팅협회 윤리 강령 선언」 발표</li>
+      </ul>
+      <details class="press-box">
+        <summary>관련 기사 3건</summary>
+        <ul class="press-list">
+          <li class="press-item"><a class="press-link" href="https://www.etnews.com/200103220138" target="_blank" rel="noopener"><span class="press-title">인터넷통합마케팅단체 출범한다<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">전자신문 · 03-23</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.dt.co.kr/article/10083365" target="_blank" rel="noopener"><span class="press-title">인터넷 마케팅 윤리강령 제정<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">디지털타임스 · 09-28</span></a></li>
+          <li class="press-item"><a class="press-link" href="https://www.dt.co.kr/article/10094374" target="_blank" rel="noopener"><span class="press-title">`제2회 인터넷 마케팅 페스티발` 개최<svg class="press-ext" aria-hidden="true"><use href="#glyph-external"></use></svg></span><span class="press-meta">디지털타임스 · 12-12</span></a></li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="card" id="y2000" data-year="2000" data-era="imck" data-kw="협의회 모태 출범 태동 인터넷마케팅">
+      <span class="rail" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card-head">
+        <span class="era-badge badge-imck">제1기 · IMCK</span>
+        <button class="star" type="button" data-year="2000" aria-pressed="false" aria-label="2000년 관심 표시">
+          <svg class="glyph g-line" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          <svg class="glyph g-fill" aria-hidden="true"><use href="#glyph-star-fill"></use></svg>
+          <span class="star-label">관심</span>
+        </button>
+      </div>
+      <h2 class="yr"><span class="yr-num">2000</span><span class="yr-theme">「인터넷마케팅협의회」 출범</span></h2>
+      <ul class="facts">
+          <li>협회 공식 연혁의 출발점인 모태 「인터넷마케팅협의회」 출범</li>
+          <li>인터넷 광고 표준화와 자율규제, 전문인력 양성을 위한 업계 협의 기반 마련</li>
+          <li>이듬해 (사)한국인터넷마케팅협회(IMCK) 창립으로 이어지는 협회의 뿌리</li>
+      </ul>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <a class="official" href="https://kodaa.or.kr/25" target="_blank" rel="noopener">
+      <span>협회 공식 연혁 페이지 보기</span>
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-external"></use></svg>
+    </a>
+    <p class="foot-src">출처: (사)한국디지털광고협회 공식 연혁 「비전 및 연혁」(kodaa.or.kr/25)과 「연도별 주요 이벤트 요약(2000~2026)」을 기준으로 정리했습니다.</p>
+    <p class="foot-note">수록 시점 2026.12 · 연도별 주요 사건 중심. 각 시대의 협회 명칭·약칭은 당시 정관과 창립총회 자료를 기준으로 표기했습니다.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var STAR_PREFIX = 'koda26_star_';
+  var SORT_KEY = 'koda26_sort';
+  var list = document.getElementById('list');
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.card'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var segs = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  var q = document.getElementById('q');
+  var clearQ = document.getElementById('clearQ');
+  var shown = document.getElementById('shownCount');
+  var empty = document.getElementById('empty');
+  var eraNote = document.getElementById('eraNote');
+  var starCount = document.getElementById('starCount');
+  var starTabCount = document.getElementById('starTabCount');
+  var yearSelect = document.getElementById('yearSelect');
+  var activeTab = 'all';
+  var query = '';
+  var yearFilter = '';
+  var sortDir = 'desc';
+  var flashTimer = null;
+
+  var NOTES = {
+    imck: '<b>제1기 · (사)한국인터넷마케팅협회(IMCK) · 2000~2010</b><br>「인터넷마케팅협의회」에서 출발한 협회가 인터넷광고 표준화와 자율심의, 전문인력 양성의 기반을 세운 시대',
+    koa: '<b>제2기 · (사)한국온라인광고협회(KOA) · 2011~2020</b><br>통합 3단체: (사)한국인터넷마케팅협회(IMCK)·(사)한국인터넷광고심의기구(KIADO)·인터넷매체협의회 — 통합으로 출범한 협회가 온라인광고 자율규제와 제도 정착, 업계 공동 대응을 이끈 시대',
+    koda: '<b>제3기 · (사)한국디지털광고협회(KODA) · 2021~2026</b><br>협회 명칭을 바꾸고 디지털광고 전 영역으로 사업을 넓힌 시대 — 자체 시상식(KODAF)과 해외 진출, AI 시대 대응',
+    star: '<b>★ 관심 표시한 연도</b><br>카드의 ★ 관심 버튼으로 표시한 연도만 모아 봅니다. 다시 누르면 해제됩니다.'
+  };
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"]/g, function (c) {
+      return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+    });
+  }
+  function readStar(year) {
+    try { return window.localStorage.getItem(STAR_PREFIX + year) === '1'; } catch (e) { return false; }
+  }
+  function writeStar(year, on) {
+    try { window.localStorage.setItem(STAR_PREFIX + year, on ? '1' : '0'); } catch (e) {}
+  }
+  function setStar(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var label = btn.querySelector('.star-label');
+    if (label) label.textContent = on ? '관심됨' : '관심';
+  }
+
+  var items = cards.map(function (card) {
+    var parts = [card.getAttribute('data-kw') || '', card.getAttribute('data-year') || ''];
+    var els = card.querySelectorAll('.era-badge, .yr, .merged, .facts');
+    for (var i = 0; i < els.length; i++) parts.push(els[i].textContent);
+    return {
+      el: card,
+      year: card.getAttribute('data-year'),
+      era: card.getAttribute('data-era'),
+      star: card.querySelector('.star'),
+      hay: norm(parts.join(' '))
+    };
+  });
+
+  // 로드 시: 저장된 값만 읽는다(기본값을 쓰지 않음).
+  items.forEach(function (it) {
+    setStar(it.star, readStar(it.year));
+  });
+
+  function refreshStarCounts() {
+    var n = 0;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].star.getAttribute('aria-pressed') === 'true') n++;
+    }
+    starCount.textContent = String(n);
+    if (starTabCount) starTabCount.textContent = String(n);
+  }
+
+  var ERA_NAMES = {
+    imck: '제1기 · (사)한국인터넷마케팅협회(IMCK)',
+    koa: '제2기 · (사)한국온라인광고협회(KOA)',
+    koda: '제3기 · (사)한국디지털광고협회(KODA)'
+  };
+
+  // 연도 드롭다운의 선택지를 현재 정렬 순서대로 다시 채운다.
+  function buildYearOptions() {
+    var cur = yearFilter;
+    while (yearSelect.firstChild) yearSelect.removeChild(yearSelect.firstChild);
+    var all = document.createElement('option');
+    all.value = '';
+    all.textContent = '전체 연도';
+    yearSelect.appendChild(all);
+    for (var i = 0; i < cards.length; i++) {
+      var y = cards[i].getAttribute('data-year');
+      var o = document.createElement('option');
+      o.value = y;
+      o.textContent = y + '년';
+      yearSelect.appendChild(o);
+    }
+    yearSelect.value = cur;
+  }
+
+  function syncYearUI() {
+    if (yearSelect.value !== yearFilter) yearSelect.value = yearFilter;
+    if (yearFilter) yearSelect.classList.add('is-active');
+    else yearSelect.classList.remove('is-active');
+  }
+
+  function clearYearFilter() {
+    if (!yearFilter) return;
+    yearFilter = '';
+    syncYearUI();
+  }
+
+  function yearNote(y) {
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].year === y) {
+        var themeEl = items[i].el.querySelector('.yr-theme');
+        var theme = themeEl ? themeEl.textContent : '';
+        return '<b>' + escHtml(y) + '년 · ' + ERA_NAMES[items[i].era] + '</b><br>' + escHtml(theme);
+      }
+    }
+    return activeTab === 'all' ? '' : NOTES[activeTab];
+  }
+
+  function flashCard(card) {
+    if (flashTimer) clearTimeout(flashTimer);
+    card.classList.remove('is-hit');
+    void card.offsetWidth;
+    card.classList.add('is-hit');
+    flashTimer = setTimeout(function () { card.classList.remove('is-hit'); }, 1500);
+  }
+
+  function scrollCardIntoView(card) {
+    var ctrl = document.querySelector('.controls');
+    var offset = (ctrl ? ctrl.getBoundingClientRect().height : 0) + 12;
+    var r = card.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (r.top >= offset && r.bottom <= vh) return;
+    card.style.scrollMarginTop = Math.round(offset) + 'px';
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    try { card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+    catch (e2) { card.scrollIntoView(); }
+  }
+
+  function applySort() {
+    cards.sort(function (a, b) {
+      var ya = Number(a.getAttribute('data-year'));
+      var yb = Number(b.getAttribute('data-year'));
+      return sortDir === 'asc' ? ya - yb : yb - ya;
+    });
+    for (var i = 0; i < cards.length; i++) list.appendChild(cards[i]);
+    buildYearOptions();
+    segs.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-sort') === sortDir ? 'true' : 'false');
+    });
+  }
+
+  function apply() {
+    var n = 0;
+    var tokens = norm(query).split(' ').filter(Boolean);
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var okTab;
+      if (activeTab === 'all') okTab = true;
+      else if (activeTab === 'star') okTab = it.star.getAttribute('aria-pressed') === 'true';
+      else okTab = it.era === activeTab;
+      var okYear = !yearFilter || it.year === yearFilter;
+      var okQ = true;
+      for (var j = 0; j < tokens.length; j++) {
+        if (it.hay.indexOf(tokens[j]) === -1) { okQ = false; break; }
+      }
+      if (okTab && okQ && okYear) {
+        it.el.removeAttribute('hidden');
+        n++;
+      } else {
+        it.el.setAttribute('hidden', '');
+      }
+    }
+    shown.textContent = String(n);
+    // 전체 탭(연도 미선택 기본 상태)에서는 시대 안내 배너를 숨긴다.
+    var note = yearFilter ? yearNote(yearFilter) : (activeTab === 'all' ? '' : NOTES[activeTab]);
+    if (note) {
+      eraNote.innerHTML = note;
+      eraNote.removeAttribute('hidden');
+    } else {
+      eraNote.innerHTML = '';
+      eraNote.setAttribute('hidden', '');
+    }
+    if (n === 0) {
+      empty.textContent = (activeTab === 'star' && tokens.length === 0)
+        ? '아직 관심 표시한 연도가 없습니다. 카드의 ★ 관심 버튼을 누르면 여기에 모입니다.'
+        : '조건에 맞는 연도가 없습니다. 검색어를 바꿔 보세요.';
+      empty.removeAttribute('hidden');
+    } else {
+      empty.setAttribute('hidden', '');
+    }
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      activeTab = tab.getAttribute('data-tab');
+      clearYearFilter();
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+      apply();
+      try { tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    });
+  });
+
+  yearSelect.addEventListener('change', function () {
+    var y = yearSelect.value;
+    if (!y) {
+      yearFilter = '';
+      syncYearUI();
+      apply();
+      return;
+    }
+    yearFilter = y;
+    activeTab = 'all';
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-tab') === 'all' ? 'true' : 'false'); });
+    q.value = '';
+    query = '';
+    clearQ.setAttribute('hidden', '');
+    syncYearUI();
+    apply();
+    var target = null;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].year === y) { target = items[i].el; break; }
+    }
+    if (target) {
+      try { scrollCardIntoView(target); flashCard(target); } catch (e) {}
+    }
+  });
+
+  segs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      sortDir = btn.getAttribute('data-sort');
+      applySort();
+      try { window.sessionStorage.setItem(SORT_KEY, sortDir); } catch (e) {}
+    });
+  });
+
+  list.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.star') : null;
+    if (!btn) return;
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    setStar(btn, on);
+    writeStar(btn.getAttribute('data-year'), on);
+    refreshStarCounts();
+    if (activeTab === 'star') apply();
+  });
+
+  q.addEventListener('input', function () {
+    query = q.value;
+    if (query) clearQ.removeAttribute('hidden'); else clearQ.setAttribute('hidden', '');
+    if (query) clearYearFilter();
+    apply();
+  });
+
+  clearQ.addEventListener('click', function () {
+    q.value = '';
+    query = '';
+    clearQ.setAttribute('hidden', '');
+    apply();
+    q.focus();
+  });
+
+  try {
+    var saved = window.sessionStorage.getItem(SORT_KEY);
+    if (saved === 'asc' || saved === 'desc') sortDir = saved;
+  } catch (e) {}
+
+  refreshStarCounts();
+  applySort();
+  apply();
+  syncYearUI();
+})();
+</script>
+</body>
+</html>

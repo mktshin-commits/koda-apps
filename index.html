@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="(사)한국디지털광고협회 디지털 콘텐츠 허브 — KODA 26년사, 조직개편 동향 레이더, 디지털광고산업 현황판을 한곳에서 엽니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="(사)한국디지털광고협회 디지털 콘텐츠 허브">
+<meta property="og:description" content="KODA 26년사 · 조직개편 동향 레이더 · 디지털광고산업 현황판">
+<meta property="og:url" content="https://mktshin-commits.github.io/koda-apps/">
+<title>(사)한국디지털광고협회 디지털 콘텐츠 허브</title>
+<style>
+  :root {
+    --ground: #F5F6F4;
+    --card: #FFFFFF;
+    --fill: #EDF0EC;
+    --text: #141815;
+    --quiet: #566059;
+    --line: #DCE3DD;
+    --key: #0E5643;
+    --on-key: #FFFFFF;
+    --key-soft: #E4F0EA;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101412;
+      --card: #1A1F1B;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F3F5F3;
+      --quiet: #B4BEB8;
+      --line: rgb(255 255 255 / .12);
+      --key: #5CD3A3;
+      --on-key: #0B1F18;
+      --key-soft: rgb(92 211 163 / .14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 3px solid var(--key); outline-offset: 3px; border-radius: 6px; }
+
+  .page {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 16px calc(44px + env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    background: var(--key);
+    color: var(--on-key);
+    border-radius: 0 0 28px 28px;
+    padding: calc(34px + env(safe-area-inset-top)) 22px 30px;
+    margin: 0 -16px 26px;
+  }
+  .inner { max-width: 1048px; margin: 0 auto; }
+  .org {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    opacity: .88;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 6.4vw, 46px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
+  .hero .lede {
+    margin-top: 14px;
+    font-size: clamp(17px, 2.4vw, 19px);
+    line-height: 1.6;
+    opacity: .92;
+    max-width: 40em;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 860px) {
+    .cards { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 22px;
+    padding: 22px 20px 20px;
+    min-height: 100%;
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  }
+  .card:hover { border-color: var(--key); box-shadow: 0 6px 22px rgb(14 86 67 / .12); transform: translateY(-2px); }
+  .card:active { transform: scale(.985); }
+
+  .topline { display: flex; align-items: center; gap: 12px; }
+  .icon {
+    width: 52px; height: 52px;
+    flex: 0 0 auto;
+    border-radius: 16px;
+    background: var(--key-soft);
+    display: grid; place-items: center;
+    font-size: 28px;
+    line-height: 1;
+  }
+  .kind {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--key);
+    letter-spacing: .02em;
+  }
+  .card h2 {
+    font-size: clamp(22px, 2.8vw, 25px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -.015em;
+  }
+  .card .desc {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--quiet);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 2px;
+  }
+  .chip {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--fill);
+    border-radius: 999px;
+    padding: 5px 11px;
+    white-space: nowrap;
+  }
+  .open {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--key);
+  }
+  .open .arrow { font-size: 20px; line-height: 1; }
+
+  .foot {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--quiet);
+    line-height: 1.6;
+  }
+  .foot b { color: var(--text); font-weight: 700; }
+  .foot code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 14px;
+    background: var(--fill);
+    border-radius: 6px;
+    padding: 2px 6px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="inner">
+      <p class="org">(사)한국디지털광고협회</p>
+      <h1>디지털 콘텐츠 허브</h1>
+      <p class="lede">협회가 공개한 디지털 콘텐츠 세 가지를 한곳에 모았습니다. 카드를 누르면 바로 열립니다.</p>
+    </div>
+  </header>
+
+  <main>
+    <nav class="cards" aria-label="콘텐츠 목록">
+
+      <a class="card" href="./koda-26-history/">
+        <div class="topline">
+          <span class="icon" aria-hidden="true">🏛️</span>
+          <span class="kind">연혁</span>
+        </div>
+        <h2>(사)한국디지털광고협회 KODA 26년사</h2>
+        <p class="desc">2000년 출범부터 2026년까지, 세 시대 27개 연도의 주요 사건을 따라갑니다.</p>
+        <div class="chips">
+          <span class="chip">2000~2026</span>
+          <span class="chip">27개 연도</span>
+          <span class="chip">★ 관심 모아보기</span>
+        </div>
+        <div class="open"><span>열기</span><span class="arrow" aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="card" href="./org-restructure-radar/">
+        <div class="topline">
+          <span class="icon" aria-hidden="true">🏢</span>
+          <span class="kind">모니터링</span>
+        </div>
+        <h2>조직개편 동향 레이더</h2>
+        <p class="desc">국내 광고주와 해외(미·중·일) 기업, 광고회사의 2026 연말 조직개편·인사 소식을 검증 원문과 함께 모았습니다.</p>
+        <div class="chips">
+          <span class="chip">검증 원문 47건</span>
+          <span class="chip">2026.10.30~12.25</span>
+        </div>
+        <div class="open"><span>열기</span><span class="arrow" aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="card" href="./koda-dashboard/">
+        <div class="topline">
+          <span class="icon" aria-hidden="true">🧭</span>
+          <span class="kind">현황판</span>
+        </div>
+        <h2>디지털광고산업 현황판</h2>
+        <p class="desc">뉴스룸, 시장 전망, 정책, 일정, 채용, 용어, 공공자료, 회원사 지도까지 — 디지털광고산업의 지금을 한곳에서 확인합니다.</p>
+        <div class="chips">
+          <span class="chip">9개 메뉴</span>
+          <span class="chip">주요 지표 4종</span>
+        </div>
+        <div class="open"><span>열기</span><span class="arrow" aria-hidden="true">→</span></div>
+      </a>
+
+    </nav>
+
+    <footer class="foot">
+      <p><b>(사)한국디지털광고협회 디지털 콘텐츠 허브</b> · 수록 시점 2026.12.26</p>
+      <p>허브 주소 <code>mktshin-commits.github.io/koda-apps/</code></p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

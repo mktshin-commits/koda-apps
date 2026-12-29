@@ -54,7 +54,10 @@
   h1, h2, h3, p, ul { margin: 0; }
   button { font: inherit; color: inherit; }
   a { color: inherit; }
-  .glyph { display: inline-block; width: 20px; height: 20px; vertical-align: middle; flex: 0 0 auto; }
+  .glyph {
+    display: inline-block; width: 20px; height: 20px; vertical-align: middle; flex: 0 0 auto;
+    fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+  }
   :focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
 
   .wrap {
@@ -163,6 +166,7 @@
   .star .glyph { width: 18px; height: 18px; }
   .star:active { transform: scale(.97); }
   .star[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .star[aria-pressed="true"] .glyph { fill: currentColor; }
   .name { margin-top: 4px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.32; text-wrap: balance; }
   .facts { margin-top: 6px; padding-left: 18px; font-size: 16px; line-height: 1.6; letter-spacing: -0.01em; }
   .facts li + li { margin-top: 4px; }
@@ -201,6 +205,12 @@
 </style>
 </head>
 <body>
+<svg aria-hidden="true" style="display:none" focusable="false">
+  <symbol id="glyph-star" viewBox="0 0 24 24"><path d="M12 3.4l2.68 5.43 5.99.87-4.34 4.23 1.03 5.97L12 17.08l-5.36 2.82 1.03-5.97L3.33 9.7l5.99-.87z"/></symbol>
+  <symbol id="glyph-link" viewBox="0 0 24 24"><path d="M10.2 13.4a4.8 4.8 0 0 0 6.79.62l2.6-2.6a4.8 4.8 0 0 0-6.79-6.79l-1.5 1.5"/><path d="M13.8 10.6a4.8 4.8 0 0 0-6.79-.62l-2.6 2.6a4.8 4.8 0 0 0 6.79 6.79l1.5-1.5"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5 20 20"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+</svg>
 <main class="wrap">
   <header class="hero">
     <h1>조직개편 동향 레이더</h1>

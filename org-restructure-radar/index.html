@@ -74,6 +74,15 @@
   .sched b { color: var(--text); font-weight: 700; margin-right: 4px; }
   .sched .seg { white-space: nowrap; }
 
+  /* ── 핵심 요약 (정기 모니터링 안내와 탭 바 사이) ─────────── */
+  .brief { margin-top: 12px; background: var(--card); border-radius: 20px; padding: 14px 14px 16px; }
+  .brief-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--key); }
+  .brief-when { font-size: 13px; font-weight: 600; color: var(--quiet); }
+  .brief-list { margin: 8px 0 0; padding-left: 20px; font-size: 15.5px; line-height: 1.55; }
+  .brief-list li + li { margin-top: 6px; }
+  .brief-list li::marker { color: var(--key); font-weight: 800; }
+  .brief-list strong { font-weight: 800; }
+
   /* ── 필터 + 검색 (스크롤 시 상단 고정) ─────────────────── */
   .controls {
     position: sticky; top: 0; z-index: 10;
@@ -180,6 +189,7 @@
     .kpi { padding: 12px 6px 10px; }
     .kpi-num { font-size: 28px; }
     .kpi-label { font-size: 13px; }
+    .brief { padding: 16px 22px 18px; }
   }
 </style>
 </head>
@@ -196,6 +206,14 @@
     </div>
     <p class="sched"><b>정기 모니터링</b><span class="seg">광고회사 월·목 08:30</span> · <span class="seg">국내 광고주 화·금 08:30</span> · <span class="seg">미·중·일 수 08:30</span></p>
   </header>
+
+  <section class="brief" aria-labelledby="briefTitle">
+    <h2 class="brief-title" id="briefTitle">핵심 요약<span class="brief-when">2026.12.29 기준</span></h2>
+    <ol class="brief-list">
+      <li><strong>광고회사·미디어렙 재편</strong> CJ ENM의 KT나스미디어 인수전 참여(12.28). Dentsu·WPP·Omnicom 등 글로벌 지주사도 감원·통합 중입니다.</li>
+      <li><strong>광고주 ‘AI 투자·인력 감축’</strong> 산기협 2027 전망서 IT 투자 106.3 vs 인력 90.0, 중기중앙회 69.6%는 자금 악화. 외주·마케팅 효율화 압박이 커졌습니다.</li>
+    </ol>
+  </section>
 
   <section class="controls" aria-label="필터와 검색">
     <div class="tabs" role="group" aria-label="분류">
